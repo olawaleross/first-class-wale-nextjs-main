@@ -9,6 +9,7 @@ const ProductCard = ({ product }) => {
       className="border cursor-pointer border-gray-200 w-50 h-65"
       onClick={() => {
         setExpanded(true);
+ 
       }}
     >
       <img
@@ -22,7 +23,7 @@ const ProductCard = ({ product }) => {
         <p className="text-sm">${product.price}</p>
       </div>
 
-      {expanded && <ProductCardExpanded setExpanded={setExpanded} />}
+      {expanded && <ProductCardExpanded product={product} setExpanded={setExpanded} expanded={expanded} />}
     </div>
   );
 };
