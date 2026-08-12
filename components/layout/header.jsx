@@ -41,8 +41,8 @@ const navItems = [
 
 const Header = () => {
   return (
-    <div className="p-2 border-none row-span-1 px-10 flex items-center col-span-2">
-      <h1 className="font-bold flex-1 text-2xl">Logo</h1>
+    <div className="p-2 border-none row-span-1 px-4 flex items-center col-span-2">
+      <h1 className="font-bold flex-1 text-2xl font-mono">Shoppper</h1>
 
       <ul className="flex gap-8 max-w-180 text-sm flex-1 justify-center">
         {navItems.map((item, i) => {

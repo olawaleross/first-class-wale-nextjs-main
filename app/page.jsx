@@ -12,7 +12,7 @@ import Sidebar from "@/components/layout/sidebar";
 export default function Home() {
   // return null; // this will render nothing
   return (
-    <div className="bg-orange-50 gap-4 grid-rows-[50px_1fr] grid grid-cols-[200px_1fr] *:border h-dvh text-gray-900 p-4 text-xl ">
+    <div className="bg-orange-50 font-mono gap-4 grid-rows-[50px_1fr] grid grid-cols-[200px_1fr] *:border h-dvh text-gray-900 p-4 text-xl ">
       <Header />
       <Sidebar />
       <Main />

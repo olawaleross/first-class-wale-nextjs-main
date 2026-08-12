@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState, useEffect } from "react";
 import Sidedrop from "../ui/sidedrop";
 
 const navItems = [
@@ -34,23 +36,41 @@ const navItems = [
   },
   { label: "Lookbook", href: "/lookbook" },
 ];
+
+const categoriesUrl = "https://api.escuelajs.co/api/v1/categories";
+
 const Sidebar = () => {
+  const [categories, setCategories] = useState(null);
+
+  useEffect(() => {
+    async function fetchCategories() {
+      try {
+        const response = await fetch(categoriesUrl);
+        const data = await response.json();
+        setCategories(data);
+      } catch (err) {
+        console.log(err);
+      }
+    }
+
+    fetchCategories();
+  }, []);
+
   return (
     <div className="border-none shadow font-bold text-lg p-4">
-        <ul className=" gap-2 flex flex-col w-full text-sm flex-1">
-          {navItems.map((item, i) => {
-            return (
-              <li key={i} className="cursor-pointer w-full font-normal">
-                {!item.children ? (
-                  <a href={item.href}>{item.label}</a>
-                ) : (
-                  <Sidedrop data={item} />
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <h2 className="text-xl font-bold mb-4">Categories</h2>
+      <ul className=" gap-3 flex flex-col w-full text-sm font-medium flex-1">
+        {categories?.map((item, i) => {
+          return (
+            <a key={i}
+            href={`/category/${item.slug}`}
+            className="cursor-pointer capitalize">
+              {item.name}
+            </a>
+          );
+        })}
+      </ul>
+    </div>
   );
 };
 
