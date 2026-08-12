@@ -44,7 +44,7 @@ const Header = () => {
     <div className="p-2 border-none row-span-1 px-10 flex items-center col-span-2">
       <h1 className="font-bold flex-1 text-2xl">Logo</h1>
 
-      <ul className="flex gap-8 max-w-180 text-lg flex-1 justify-center">
+      <ul className="flex gap-8 max-w-180 text-sm flex-1 justify-center">
         {navItems.map((item, i) => {
           return (
             <li key={i} className="cursor-pointer font-medium">
