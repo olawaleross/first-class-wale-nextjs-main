@@ -8,9 +8,11 @@ const Sidebar = () => {
   const [categories, setCategories] = useState(null);
 
   useEffect(() => {
-    async function fetchCategories() {
+    async function fetchCategories(skip = 0, limit = 5) {
       try {
-        const response = await fetch(categoriesUrl);
+        const response = await fetch(
+          `${categoriesUrl}?offset=${skip}&limit=${limit}`,
+        );
         const data = await response.json();
         setCategories(data);
       } catch (err) {
@@ -27,9 +29,11 @@ const Sidebar = () => {
       <ul className=" gap-3 flex flex-col w-full text-sm font-medium flex-1">
         {categories?.map((item, i) => {
           return (
-            <a key={i}
-            href={`/category/${item.slug}`}
-            className="cursor-pointer capitalize">
+            <a
+              key={i}
+              href={`/category/${item.slug}`}
+              className="cursor-pointer capitalize"
+            >
               {item.name}
             </a>
           );
