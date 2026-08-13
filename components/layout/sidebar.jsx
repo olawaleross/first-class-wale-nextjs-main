@@ -31,7 +31,7 @@ const Sidebar = () => {
           return (
             <a
               key={i}
-              href={`/category/${item.slug}`}
+              href={`/category/${item.id}?name=${item.slug}`}
               className="cursor-pointer capitalize"
             >
               {item.name}

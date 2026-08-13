@@ -21,10 +21,10 @@ const Dropdown = ({ data }) => {
         width={15}
         height={15}
         alt="chevron"
-        className={` translate-y-px duration-300 ${isOpen ? "rotate-180" : "rotate-0"}`}
+        className={`duration-300 ${isOpen ? "rotate-180" : "rotate-0"}`}
       />
 
-      <div className={`flex flex-col absolute top-8 bg-orange-100/20 -right-2 shadow-lg text-lg w-45 duration-300  gap-2 ${isOpen ? "rounded-none" : "hidden rounded-full w-0 h-0 p-0"}`}>
+      <div className={`flex flex-col absolute top-8 bg-orange-50 -right-1/2 shadow-lg text-lg w-45 duration-300  gap-2 ${isOpen ? "rounded-none" : "hidden rounded-full w-0 h-0 p-0"}`}>
         {data.children.map((child, i) => (
           <a
             key={i}
