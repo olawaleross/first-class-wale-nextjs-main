@@ -1,41 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Sidedrop from "../ui/sidedrop";
-
-const navItems = [
-  {
-    label: "Corporate Wear",
-    href: "/corporate",
-    children: [
-      { label: "Suits", href: "/corporate/suits" },
-      { label: "Shirts", href: "/corporate/shirts" },
-      { label: "Trousrs", href: "/corporate/trousers" },
-      { label: "Ties", href: "/corporate/ties" },
-      { label: "Shoes", href: "/corporate/shoes" },
-    ],
-  },
-  {
-    label: "Occasion Wear",
-    href: "/occasion-wear",
-    children: [
-      { label: "Agbada", href: "/occasion-wear/agbada" },
-      { label: "Caftans", href: "/occasion-wear/caftans" },
-      { label: "Aso-Ebi", href: "/occasion-wear/aso-ebi" },
-      { label: "Wedding Guest", href: "/occasion-wear/wedding-guest" },
-    ],
-  },
-  {
-    label: "Traditional Attire",
-    href: "/traditional-attire",
-    children: [
-      { label: "Agbada Sets", href: "/traditional-attire/agbada-sets" },
-      { label: "Buba & Iro", href: "/traditional-attire/buba-iro" },
-      { label: "Senator Wear", href: "/traditional-attire/senator" },
-    ],
-  },
-  { label: "Lookbook", href: "/lookbook" },
-];
 
 const categoriesUrl = "https://api.escuelajs.co/api/v1/categories";
 
