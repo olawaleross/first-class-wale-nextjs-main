@@ -47,7 +47,7 @@ const ProductCardExpanded = ({ setExpanded, expanded, product }) => {
         </div>
         <div className=" flex flex-col flex-1 p-8 gap-2">
           <div className=" text-2xl"> {product.title} </div>
-          <div className="text-xs font-normal ">{product.description}</div>
+          <div className="text-xs flex-1 font-normal ">{product.description}</div>
         
           <div className="text-2xl flex justify-between font-bold ">${product.price} <button className="bg-orange-500 text-white py-2 px-4 text-sm rounded-4xl hover:bg-orange-600 transition-colors">Add to Cart</button></div>
         </div>
