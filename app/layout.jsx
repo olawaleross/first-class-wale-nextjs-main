@@ -1,4 +1,5 @@
 import "./globals.css";
+import AppContextProvider from "@/context/appContext";
 
 export const metadata = {
   title: "Wale's Next.js App",
@@ -10,10 +11,12 @@ export const metadata = {
 export default function Root({ children }) {
   return (
     <html>
-      <body>
-        {children}
-        {/* this is where the content of the page will be rendered */}
-      </body>
+      <AppContextProvider>
+        <body>
+          {children}
+          {/* this is where the content of the page will be rendered */}
+        </body>
+      </AppContextProvider>
     </html>
   );
 }

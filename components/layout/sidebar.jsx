@@ -1,27 +1,12 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-
-const categoriesUrl = "https://api.escuelajs.co/api/v1/categories";
+import { appContext } from "@/context/appContext";
+import React, { useContext } from "react";
 
 const Sidebar = () => {
-  const [categories, setCategories] = useState(null);
+  const { categories } = useContext(appContext);
 
-  useEffect(() => {
-    async function fetchCategories(skip = 0, limit = 5) {
-      try {
-        const response = await fetch(
-          `${categoriesUrl}?offset=${skip}&limit=${limit}`,
-        );
-        const data = await response.json();
-        setCategories(data);
-      } catch (err) {
-        console.log(err);
-      }
-    }
-
-    fetchCategories();
-  }, []);
+  console.log(categories)
 
   return (
     <div className="border-none shadow font-bold text-lg p-4">
