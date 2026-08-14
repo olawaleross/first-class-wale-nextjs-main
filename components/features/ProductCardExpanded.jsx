@@ -1,8 +1,12 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { ShoppingCart, ShoppingCartIcon } from "lucide-react";
+import { appContext } from "@/context/appContext";
 
 const ProductCardExpanded = ({ setExpanded, expanded, product }) => {
   const [current, setCurrent] = useState(0);
+  const { setCart, cart } = useContext(appContext);
+
+  const inCart = cart.find((item) => item.id === product.id) ?? null;
   return (
     <div
       className="absolute p-10 bg-black/10 flex items-center justify-center top-0 left-0 w-full border h-dvh"
@@ -54,9 +58,27 @@ const ProductCardExpanded = ({ setExpanded, expanded, product }) => {
 
           <div className="text-2xl flex justify-between font-bold ">
             ${product.price}{" "}
-            <button className="bg-orange-500 flex items-center gap-2 text-white cursor-pointer py-2 px-4 text-sm rounded-4xl hover:bg-orange-600 transition-colors">
-              <ShoppingCartIcon /> Add to Cart
-            </button>
+            {inCart ? (
+              <button
+                className="text-sm bg-red-500 hover:bg-red-600 px-4 py-3 text-white rounded-md "
+                onClick={() => {
+                  setCart((prev) => {
+                    return prev.filter((item) => item.id != product.id);
+                  });
+                }}
+              >
+                Remove From Cart
+              </button>
+            ) : (
+              <button
+                className="bg-orange-500 flex items-center gap-2 text-white cursor-pointer py-2 px-4 text-sm rounded-md hover:bg-orange-600 transition-colors"
+                onClick={() => {
+                  setCart((prev) => [...prev, product]);
+                }}
+              >
+                <ShoppingCartIcon /> Add to Cart
+              </button>
+            )}
           </div>
         </div>
       </div>

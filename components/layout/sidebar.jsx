@@ -6,7 +6,6 @@ import React, { useContext } from "react";
 const Sidebar = () => {
   const { categories } = useContext(appContext);
 
-  console.log(categories)
 
   return (
     <div className="border-none shadow font-bold text-lg p-4">
