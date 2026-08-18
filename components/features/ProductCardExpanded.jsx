@@ -1,12 +1,15 @@
 import React, { useContext, useState } from "react";
-import { ShoppingCart, ShoppingCartIcon } from "lucide-react";
+import { ShoppingCartIcon} from "lucide-react";
 import { appContext } from "@/context/appContext";
+import Quantity from "../ui/quantity";
 
 const ProductCardExpanded = ({ setExpanded, expanded, product }) => {
   const [current, setCurrent] = useState(0);
   const { setCart, cart } = useContext(appContext);
 
   const inCart = cart.find((item) => item.id === product.id) ?? null;
+
+
   return (
     <div
       className="absolute p-10 bg-black/10 flex items-center justify-center top-0 left-0 w-full border h-dvh"
@@ -56,27 +59,29 @@ const ProductCardExpanded = ({ setExpanded, expanded, product }) => {
             {product.description}
           </div>
 
-          <div className="text-2xl flex justify-between font-bold ">
-            ${product.price}{" "}
+          <div className="text-2xl items-center flex justify-between font-bold ">
+            <p>${product.price}</p>
             {inCart ? (
-              <button
-                className="text-sm bg-red-500 hover:bg-red-600 px-4 py-3 text-white rounded-md "
-                onClick={() => {
-                  setCart((prev) => {
-                    return prev.filter((item) => item.id != product.id);
-                  });
-                }}
-              >
-                Remove From Cart
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  className="text-xs bg-red-500 hover:bg-red-600 px-3 py-3 text-white rounded-md "
+                  onClick={() => {
+                    setCart((prev) => {
+                      return prev.filter((item) => item.id != product.id);
+                    });
+                  }}
+                >
+                  Remove
+                </button>
+              </div>
             ) : (
               <button
-                className="bg-orange-500 flex items-center gap-2 text-white cursor-pointer py-2 px-4 text-sm rounded-md hover:bg-orange-600 transition-colors"
+                className="bg-orange-500 text-xs flex items-center gap-2 text-white cursor-pointer py-2 px-4 rounded-md hover:bg-orange-600 transition-colors"
                 onClick={() => {
-                  setCart((prev) => [...prev, product]);
+                  setCart((prev) => [...prev, { ...product, quantity: 1 }]);
                 }}
               >
-                <ShoppingCartIcon /> Add to Cart
+                <ShoppingCartIcon width={15} /> Add to Cart
               </button>
             )}
           </div>
