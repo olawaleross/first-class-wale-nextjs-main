@@ -9,7 +9,7 @@
 import Header from "../components/layout/header";
 import Main from "@/components/layout/main";
 import Sidebar from "@/components/layout/sidebar";
-import Loading from "@/components/features/Loading";
+import Loading from "@/components/ui/Loading";
 import { useContext } from "react";
 import { appContext } from "@/context/appContext";
 

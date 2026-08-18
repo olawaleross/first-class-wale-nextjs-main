@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import Header from "@/components/layout/header";
 import Sidebar from "@/components/layout/sidebar";
 import Main from "@/components/layout/category/main";
-import Loading from "@/components/features/Loading";
+import Loading from "@/components/ui/Loading";
 import { appContext } from "@/context/appContext";
 
 const Page = () => {
